@@ -97,7 +97,18 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
       onClose();
     }
   };
+  const [opcionSeleccionada, setOpcionSeleccionada] = useState('');
 
+  const opciones = [
+    { value: 'Miraflores', text: 'Miraflores' },
+    { value: 'Barranca', text: 'Barranca' },
+    { value: 'San Isidro', text: 'San Isidro' },
+    { value: 'Comas', text: 'Comas' },
+  ];
+
+  const manejarCambio = (event) => {
+    setOpcionSeleccionada(event.target.value);
+  };
   const title = mode === 'add' ? 'Nuevo Registro de Inventario' : mode === 'edit' ? 'Editar Registro de Inventario' : 'Detalles de Inventario';
   const Icon = mode === 'add' ? PlusCircle : mode === 'edit' ? Edit : Eye;
   const isViewMode = mode === 'view';
@@ -144,9 +155,8 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
                   value={formData.productoId}
                   onChange={handleProductChange}
                   disabled={isViewMode || mode === 'edit'}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                    errors.productoId ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
-                  } ${isViewMode || mode === 'edit' ? 'bg-gray-100' : 'bg-white'}`}
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${errors.productoId ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
+                    } ${isViewMode || mode === 'edit' ? 'bg-gray-100' : 'bg-white'}`}
                 >
                   <option value="">Seleccione un producto</option>
                   {products.map(product => (
@@ -157,19 +167,28 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
               </div>
 
               <div>
-                <label htmlFor="ubicacion" className="block text-sm font-medium text-gray-700 mb-1">Ubicación</label>
-                <input
-                  type="text"
+                
+                <select
                   id="ubicacion"
                   name="ubicacion"
                   value={formData.ubicacion}
                   onChange={handleChange}
-                  readOnly={isViewMode}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                    errors.ubicacion ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
-                  } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
-                />
-                {errors.ubicacion && <p className="text-red-500 text-xs mt-1">{errors.ubicacion}</p>}
+                  disabled={isViewMode}
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none
+                 ${errors.ubicacion ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'}
+                 ${isViewMode ? 'bg-gray-100' : 'bg-white'} `}
+                >
+                  <option value="">Seleccione su Ubicación</option>
+                  {opciones.map((opcion) => (
+                    <option key={opcion.value} value={opcion.value}>
+                      {opcion.text}
+                    </option>
+                  ))}
+                </select>
+                {errors.ubicacion && (
+                  <p className="text-red-500 text-xs mt-1">{errors.ubicacion}</p>
+                )}
+
               </div>
 
               <div>
@@ -181,9 +200,8 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
                   value={formData.stockActual}
                   onChange={handleChange}
                   readOnly={isViewMode}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                    errors.stockActual ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
-                  } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${errors.stockActual ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
+                    } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
                 />
                 {errors.stockActual && <p className="text-red-500 text-xs mt-1">{errors.stockActual}</p>}
               </div>
@@ -197,9 +215,8 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
                   value={formData.stockMinimo}
                   onChange={handleChange}
                   readOnly={isViewMode}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                    errors.stockMinimo ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
-                  } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${errors.stockMinimo ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
+                    } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
                 />
                 {errors.stockMinimo && <p className="text-red-500 text-xs mt-1">{errors.stockMinimo}</p>}
               </div>
@@ -213,9 +230,8 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
                   value={formData.stockMaximo}
                   onChange={handleChange}
                   readOnly={isViewMode}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                    errors.stockMaximo ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
-                  } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${errors.stockMaximo ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
+                    } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
                 />
                 {errors.stockMaximo && <p className="text-red-500 text-xs mt-1">{errors.stockMaximo}</p>}
               </div>
@@ -229,9 +245,8 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
                   value={formData.ultimoMovimiento}
                   onChange={handleChange}
                   readOnly={isViewMode}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                    errors.ultimoMovimiento ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
-                  } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${errors.ultimoMovimiento ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
+                    } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
                 />
                 {errors.ultimoMovimiento && <p className="text-red-500 text-xs mt-1">{errors.ultimoMovimiento}</p>}
               </div>
@@ -244,9 +259,8 @@ const InventoryModal = ({ isOpen, onClose, item, mode, onSave, products = [] }) 
                   value={formData.tipoMovimiento}
                   onChange={handleChange}
                   disabled={isViewMode}
-                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${
-                    errors.tipoMovimiento ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
-                  } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
+                  className={`w-full px-4 py-2 border rounded-lg focus:outline-none ${errors.tipoMovimiento ? 'border-red-500' : 'border-gray-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
+                    } ${isViewMode ? 'bg-gray-100' : 'bg-white'}`}
                 >
                   <option value="Entrada">Entrada</option>
                   <option value="Salida">Salida</option>

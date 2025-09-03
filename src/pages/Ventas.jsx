@@ -109,7 +109,7 @@ const Ventas = () => {
 
   // New Sale Flow Handlers
   const handleStartNewSaleFromProducts = () => {
-    setNewSaleData({
+    setNewSaleData({ // Reset newSaleData
       cliente: '',
       fecha: new Date().toISOString().split('T')[0],
       items: [],
@@ -122,14 +122,17 @@ const Ventas = () => {
   };
 
   const handleAddProductsToNewSale = (items) => {
-    setNewSaleData(prev => ({
-      ...prev,
-      items: [...prev.items, ...items]
-    }));
-    // After selecting products, open the SaleModal to finalize
-    setSelectedSale(newSaleData); // Pass the current newSaleData to the modal
-    setSaleModalMode('add');
-    setIsSaleModalOpen(true);
+    setNewSaleData(prev => {
+      const updatedItems = [...prev.items, ...items];
+      const newTotal = updatedItems.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+      return {
+        ...prev,
+        items: updatedItems,
+        total: newTotal
+      };
+    });
+    setIsProductSelectionModalOpen(false); // Close product selection modal
+    setIsSaleModalOpen(true); // Open SaleModal to finalize
   };
 
   const handleSelectClientForNewSale = (client) => {
@@ -137,15 +140,8 @@ const Ventas = () => {
       ...prev,
       cliente: client.nombre // Assuming client.nombre is what you want to store
     }));
-    // After selecting client, if products are already selected, open SaleModal
-    // Otherwise, maybe open product selection modal
-    if (newSaleData.items.length > 0) {
-      setSelectedSale(newSaleData);
-      setSaleModalMode('add');
-      setIsSaleModalOpen(true);
-    } else {
-      setIsProductSelectionModalOpen(true);
-    }
+    setIsClientSelectionModalOpen(false); // Close client selection modal
+    setIsSaleModalOpen(true); // Open SaleModal to finalize
   };
 
   const handleAddNewClient = (newClientData) => {
@@ -157,14 +153,8 @@ const Ventas = () => {
       ...prev,
       cliente: clientWithId.nombre
     }));
-    // If products are already selected, open SaleModal
-    if (newSaleData.items.length > 0) {
-      setSelectedSale(newSaleData);
-      setSaleModalMode('add');
-      setIsSaleModalOpen(true);
-    } else {
-      setIsProductSelectionModalOpen(true);
-    }
+    setIsClientSelectionModalOpen(false); // Close client selection modal
+    setIsSaleModalOpen(true); // Open SaleModal to finalize
   };
 
 
@@ -182,6 +172,7 @@ const Ventas = () => {
       case 'Transferencia': return 'bg-blue-100 text-blue-800';
       case 'Tarjeta': return 'bg-purple-100 text-purple-800';
       case 'Efectivo': return 'bg-green-100 text-green-800';
+      case 'Yape': return 'bg-green-100 text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   };
@@ -214,7 +205,18 @@ const Ventas = () => {
             Nueva Venta (Productos)
           </motion.button>
           <motion.button
-            onClick={() => setIsClientSelectionModalOpen(true)}
+            onClick={() => {
+              setNewSaleData({ // Reset newSaleData
+                cliente: '',
+                fecha: new Date().toISOString().split('T')[0],
+                items: [],
+                metodoPago: 'Tarjeta',
+                estado: 'Pendiente',
+                facturada: false,
+                total: 0
+              });
+              setIsClientSelectionModalOpen(true);
+            }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-medium shadow-lg"
@@ -429,7 +431,7 @@ const Ventas = () => {
         onClose={() => setIsClientSelectionModalOpen(false)}
         clients={mockClients}
         onSelectClient={handleSelectClientForNewSale}
-        onAddClient={handleAddNewClient}
+        onAddClient={handleAddNewClient} // Pass the function to add new client
       />
 
       <DeleteConfirmationModal

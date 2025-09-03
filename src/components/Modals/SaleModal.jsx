@@ -313,6 +313,7 @@ const SaleModal = ({ isOpen, onClose, sale, mode, onSave, products = [], clients
                   <option value="Tarjeta">Tarjeta</option>
                   <option value="Transferencia">Transferencia</option>
                   <option value="Efectivo">Efectivo</option>
+                  <option value="Efectivo">Yape</option>
                 </select>
               </div>
 
